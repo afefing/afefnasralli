@@ -1,0 +1,11 @@
+body {
+ font-family: 'Lucida Sans';
+ color: rgb(192, 24, 24);
+ }
+ .gros-titre {
+ font-size: 80px;
+ }
+
+ p:hover {
+ text-decoration: underline;
+ }

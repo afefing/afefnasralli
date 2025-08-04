@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Site Nasralli Afef </title>
+
+<style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+    header, nav, section, footer {
+      padding: 20px;
+      margin: 10px;
+    }
+    header {
+      background-color: rgb(9, 200, 107);
+      color: rgb(255, 255, 255);
+    }
+    nav {
+      background-color: #f4f4f4;
+    }
+    section {
+      background-color: #e9e9e9;
+    }
+    footer {
+      background-color: #333;
+      color: white;
+      text-align: center;
+    }
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+<!-- En-tête du site -->
+<header>
+  <a href="structuration.html">Revenir a la page d'accueil </a>
+<h1 style="text-align: center;">Formulaire de demande de services</h1>
+</header>
+
+    
+<section>
+    <!-- le formulaire centient plusieurs éléments -->
+<form method="get" action="">
+  <fieldset>
+     <legend>Vos coordonnées</legend> <!-- Titre du fieldset --> 
+    
+        <!-- zone de texte simple -->
+        <label for="prenom">Votre prénom :</label>
+        <input type="text" name="prenom" id="prenom" placeholder="Ex. : Afef" size="30" maxlength="20"> <br><br>
+        <label for="nom">Votre nom :   </label>
+        <input type="text" name="nom" id="nom" placeholder="Ex. : Nasralli" size="30" maxlength="20">
+   
+  </fieldset>
+  <!--   une liste déroulante avec les balises   <select>  et  <option></option> -->
+        
+    <fieldset>
+                <legend>Pays</legend>
+        <label for="pays">Dans quel pays habitez-vous ?</label><br>
+        <select name="pays" id="pays">
+            <option value="tunisie">Tunisie</option>
+            <option value="palestine">Palestine</option>
+            <option value="canada">Canada</option>
+            <option value="japon">Japon</option>
+        </select>
+    </fieldset>
+  
+  
+  
+  
+  <fieldset>
+     <legend>Demande</legend>
+       <!--  zone de texte multiligne -->
+        <label for="demande">Décrire les services que vous voulez reçevoir ?</label><br>
+        <textarea name="demande" id="demande" rows="20" cols="100"></textarea>
+   
+  </fieldset>
+<button type="button" onclick="genererPDF()">Envoyer</button>
+  
+<fieldset>
+    <legend>Langages</legend>
+    <!--  des case à cocher on peut tous cocher -->
+        Cochez les langages que vous péférez :<br>
+        <input type="checkbox" name="html" id="html"> 
+        <label for="html">HTML</label><br>
+
+        <input type="checkbox" name="css" id="css">
+        <label for="css">CSS</label><br>
+
+        <input type="checkbox" name="Javascript" id="Javascript"> 
+        <label for="Javascript">JavaScript</label><br>
+        
+    
+  </fieldset>
+
+  <fieldset>
+    <!--  bouton radio on peut selectionner une seulement -->
+      <legend>Age</legend>
+        Veuillez indiquer la tranche d'âge dans laquelle vous vous situez :<br>
+        <input type="radio" name="age" value="moins15" id="moins15"> <label for="moins15">Moins de 15 ans</label><br>
+
+        <input type="radio" name="age" value="medium15-25" id="medium15-25"> <label for="medium15-25">15-25 ans</label><br>
+        <input type="radio" name="age" value="medium25-40" id="medium25-40"> <label for="medium25-40">25-40 ans</label><br>
+        <input type="radio" name="age" value="plus40" id="plus40"> <label for="plus40">Plus de 40 ans</label>
+  </fieldset>
+    
+
+  <fieldset>
+    <legend>Continent</legend>
+        Sur quel continent habitez-vous ?<br>
+        <input type="radio" name="continent" value="europe" id="europe"> <label for="europe">Europe</label><br>
+        <input type="radio" name="continent" value="afrique" id="afrique"> <label for="afrique">Afrique</label><br>
+        <input type="radio" name="continent" value="asie" id="asie"> <label for="asie">Asie</label><br>
+        <input type="radio" name="continent" value="amerique" id="amerique"> <label for="amerique">Amérique</label><br>
+        <input type="radio" name="continent" value="oceanie" id="oceanie"> <label for="oceanie">Océanie</label>
+  </fieldset>
+    
+   
+    
+</form>
+</section>
+<script>
+  async function genererPDF() {
+    const { jsPDF } = window.jspdf;
+
+    const prenom = document.getElementById("prenom").value;
+    const nom = document.getElementById("nom").value;
+    const pays = document.getElementById("pays").value;
+    const demande = document.getElementById("demande").value;
+    const doc = new jsPDF(); 
+    doc.setFontSize(16);
+    doc.text(`Prénom : ${prenom}`, 20, 30);
+    doc.text(`Nom : ${nom}`, 20, 40);
+    doc.text(`Votre pays est  : ${pays}`, 20, 60);
+    
+    // Gestion du texte multiligne (automatique avec splitTextToSize)
+    const texteFormate = doc.splitTextToSize(demande, 200); // largeur max de 180mm
+
+    // Insertion dans le PDF
+    doc.text("Votre demande est :", 20, 80);
+    doc.text(texteFormate, 10, 100);
+    // Générer le PDF en blob
+    const blob = doc.output("blob");
+
+    // Créer une URL pour ce blob
+    const pdfURL = URL.createObjectURL(blob);
+
+    // Ouvrir le PDF dans un nouvel onglet
+    window.open(pdfURL, "_blank");
+  }
+</script>
+
+    </body>
+</html>
